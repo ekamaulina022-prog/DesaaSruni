@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profil Desa - Desa Sruni</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #0BA360;
+      --blue: #2BC0E4;
+      --yellow: #FFC149;
+      --dark: #0f2a44;
+      --light: #f8fafc;
+      --radius: 14px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #e6f4ff, #dff3ff, #eaf7ff);
+      overflow-x: hidden;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: 0.4s;
+      background: transparent;
+    }
+
+    .navbar.scrolled {
+      background: rgba(15, 42, 68, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 10px 5%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-brand {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .nav-links a {
+      margin-left: 25px;
+      color: white;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .nav-links a:hover { color: var(--yellow); }
+
+    /* Hero Section */
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                  url('image_bb38ec.png') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+
+    .hero h1 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 15px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5); }
+    .hero p { max-width: 700px; font-size: 1.1rem; opacity: 0.9; margin: 0 auto; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }
+
+    /* Section Styling */
+    section { padding: 100px 10%; }
+    h2 { font-size: 32px; position: relative; margin-bottom: 40px; padding-bottom: 10px; }
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+
+    /* Grid Layouts */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+    
+    /* Cards & News Cards */
+    .card, .news-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: 0.4s;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .card { padding: 30px; }
+    .card:hover, .news-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+    
+    .news-image { width: 100%; height: 200px; object-fit: cover; }
+    .news-content { padding: 20px; }
+    .news-date { font-size: 12px; color: #888; margin-bottom: 8px; display: block; }
+    .news-title { font-size: 18px; font-weight: 600; margin-bottom: 12px; display: block; color: var(--dark); text-decoration: none; }
+    .news-link { color: var(--green); font-weight: 600; text-decoration: none; font-size: 14px; }
+    .news-link:hover { text-decoration: underline; }
+
+    .icon {
+      width: 65px;
+      height: 65px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 20px;
+      color: white;
+      background: var(--green);
+    }
+
+    .card h3 { margin: 10px 0; color: var(--dark); }
+    .card p { font-size: 14px; color: #555; }
+    .card ul { padding-left: 20px; margin: 0; font-size: 14px; color: #555; }
+
+    /* Demografi Specific */
+    #demografi .card { text-align: center; }
+    #demografi .icon { margin: 0 auto 20px; }
+    .counter { font-size: 36px; font-weight: 700; color: var(--green); margin: 5px 0; }
+
+    /* Map & Admin Map */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .map-container {
+      width: 100%;
+      height: 450px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      background: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-header {
+      padding: 15px 20px;
+      background: var(--dark);
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .admin-map-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #eee;
+    }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+    .gallery img {
+      width: 100%;
+      height: 250px;
+      border-radius: var(--radius);
+      object-fit: cover;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+    .gallery img:hover { filter: brightness(0.8); transform: scale(1.02); }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: left; }
+    .footer-bottom { margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 14px; opacity: 0.7; text-align: center; }
+
+    /* Animations */
+    .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .navbar { padding: 15px 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .map-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">Desa Sruni</div>
+    <div class="nav-links">
+      <a href="#profil">Profil</a>
+      <a href="#berita">Berita</a>
+      <a href="#demografi">Data</a>
+      <a href="#peta">Peta</a>
+      <a href="#fasilitas">Fasilitas</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="reveal">
+      <h1>Selamat Datang di Desa Sruni</h1>
+      <p>Melayani masyarakat dengan informasi yang akurat dan transparan melalui Website Resmi Desa Sruni.</p>
+    </div>
+  </header>
+
+  <!-- Profil Desa -->
+  <section id="profil">
+    <div class="reveal">
+      <h2>Profil Desa</h2>
+      <div class="grid">
+        <div style="grid-column: span 2">
+          <p>Website Resmi Desa Sruni merupakan pusat informasi dan layanan digital yang menyajikan profil desa, pemerintahan, potensi, berita, serta kegiatan pembangunan. Website ini hadir untuk mendukung keterbukaan informasi dan meningkatkan pelayanan publik menuju Desa Sruni yang maju.</p>
+          <p>Terletak di wilayah yang strategis, Desa Sruni terus bersolek mengembangkan infrastruktur dan meningkatkan kualitas sumber daya manusia demi kesejahteraan seluruh masyarakat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Berita Desa -->
+  <section id="berita" style="background: rgba(255,255,255,0.3);">
+    <div class="reveal">
+      <h2>Berita Desa</h2>
+      <div class="grid">
+        <!-- Berita 1 -->
+        <div class="news-card">
+          <img src="https://www.suarasurabaya.net/wp-content/uploads/2023/06/gudang-840x493.jpg" class="news-image" alt="Gudang Terbakar">
+          <div class="news-content">
+            <span class="news-date">21 Juni 2023</span>
+            <a href="https://www.suarasurabaya.net/kelanakota/2023/gudang-spons-di-sruni-gedangan-sidoarjo-terbakar/#:~:text=Sebuah%20gudang%20di%20sekitaran%20Jalan,kondisi%20terkini%20di%20lokasi%20kebakaran." target="_blank" class="news-title">Gudang Spons di Sruni Gedangan Terbakar</a>
+            <p style="font-size: 14px; color: #555;">Sebuah gudang di sekitaran Jalan Sruni, Gedangan, Sidoarjo mengalami kebakaran hebat yang menarik perhatian warga...</p>
+            <a href="https://www.suarasurabaya.net/kelanakota/2023/gudang-spons-di-sruni-gedangan-sidoarjo-terbakar/#:~:text=Sebuah%20gudang%20di%20sekitaran%20Jalan,kondisi%20terkini%20di%20lokasi%20kebakaran." target="_blank" class="news-link">Baca Selengkapnya →</a>
+          </div>
+        </div>
+
+        <!-- Berita 2 -->
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1545147429-99479244666d?q=80&w=800" class="news-image" alt="Penutupan Jalan">
+          <div class="news-content">
+            <span class="news-date">10 Desember 2022</span>
+            <a href="https://www.detik.com/jatim/berita/d-6453797/perempatan-gedangan-dan-sruni-sidoarjo-ditutup-selama-5-hari" target="_blank" class="news-title">Perempatan Gedangan dan Sruni Ditutup 5 Hari</a>
+            <p style="font-size: 14px; color: #555;">Terdapat rekayasa lalu lintas akibat penutupan perempatan Gedangan dan Sruni selama lima hari untuk pengerjaan...</p>
+            <a href="https://www.detik.com/jatim/berita/d-6453797/perempatan-gedangan-dan-sruni-sidoarjo-ditutup-selama-5-hari" target="_blank" class="news-link">Baca Selengkapnya →</a>
+          </div>
+        </div>
+
+        <!-- Berita 3 -->
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1453873531674-215ee3ac4d18?q=80&w=800" class="news-image" alt="Viral Pencurian">
+          <div class="news-content">
+            <span class="news-date">25 Desember 2025</span>
+            <a href="https://jogojatim.com/2025/12/25/video-dugaan-pencurian-burung-di-desa-sruni-viral-warga-pertanyakan-penanganan-polsek-gedangan/" target="_blank" class="news-title">Dugaan Pencurian Burung di Sruni Viral</a>
+            <p style="font-size: 14px; color: #555;">Warga mempertanyakan penanganan Polsek Gedangan terkait video viral dugaan aksi pencurian burung di lingkungan Desa Sruni...</p>
+            <a href="https://jogojatim.com/2025/12/25/video-dugaan-pencurian-burung-di-desa-sruni-viral-warga-pertanyakan-penanganan-polsek-gedangan/" target="_blank" class="news-link">Baca Selengkapnya →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demografi -->
+  <section id="demografi">
+    <div class="reveal">
+      <h2>Data Demografi</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">👨‍👩‍👧‍👦</div>
+          <div class="counter" data-target="8257">0</div>
+          <p>Total Penduduk</p>
+        </div>
+        <div class="card">
+          <div class="icon">👤</div>
+          <div class="counter" data-target="3723">0</div>
+          <p>Kepala Keluarga</p>
+        </div>
+        <div class="card">
+          <div class="icon">🗾</div>
+          <div class="counter" data-target="24">0</div>
+          <p>Luas Wilayah (Km²)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Peta Lokasi -->
+  <section id="peta">
+    <div class="reveal">
+      <h2>Peta Wilayah</h2>
+      <div class="map-grid">
+        <!-- Google Maps Interaktif -->
+        <div class="map-container">
+          <div class="map-header">Peta Lokasi Interaktif (Google Maps)</div>
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.3820257545363!2d112.72346761477508!3d-7.310931594723528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fb6d108d4b8b%3A0x6d9f52f556942767!2sSruni%2C%20Gedangan%2C%20Sidoarjo%20Regency%2C%20East%20Java!5e0!3m2!1sen!2sid!4v1625000000000!5m2!1sen!2sid" 
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+
+        <!-- Peta Administrasi Desa -->
+        <div class="map-container">
+          <div class="map-header">Peta Administrasi Desa Sruni</div>
+          <img src="ChatGPT Image Jan 12, 2026, 06_25_21 PM.png" class="admin-map-img" alt="Peta Administrasi Desa Sruni">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fasilitas -->
+  <section id="fasilitas">
+    <div class="reveal">
+      <h2>Fasilitas Desa</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="icon" style="background:var(--blue)">🎓</div>
+          <h3>Pendidikan</h3>
+          <p>Lembaga pendidikan lengkap mulai dari tingkat dasar hingga menengah:</p>
+          <ul>
+            <p>1. Tingkat Taman Kanak-Kanak (TK / RA)</p>
+            <li>TK Dharma Wanita Sruni</li>
+            <li>RA Muslimat NU Sruni</li>
+            <li>TK Al-Amanah Sruni</li>
+            <li>TK Kemala Bhayangkari 83</li>
+            <p>2. Tingkat Sekolah Dasar (SD / MI)</p>
+            <li>SDN Sruni 1</li>
+            <li>SDN Sruni 2</li>
+            <li>MI Al-Amanah Sruni</li>
+            <li>SD Hang Tuah 10</li>
+            <p>3. Tingkat Sekolah Menengah Pertama (SMP / MTs)</p>
+            <li>SMP Al-Amanah Sruni</li>
+            <li>MTs Al-Amanah Sruni</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:var(--yellow)">💉</div>
+          <h3>Kesehatan</h3>
+          <p>Akses kesehatan warga terjamin melalui Posyandu rutin, Polindes, dan akses klinik kesehatan terdekat yang standby melayani warga.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:var(--green)">🛣️</div>
+          <h3>Infrastruktur</h3>
+          <p>Fasilitas jalan aspal yang memadai, jaringan internet desa, kantor balai desa yang representatif, serta penerangan jalan umum.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:var(--green)">🏭</div>
+          <h3>Kawasan Industri</h3>
+          <p>Desa Sruni memiliki fasilitas industri dan pabrik yang mendukung kegiatan ekonomi serta penyerapan tenaga kerja masyarakat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeri -->
+  <section id="galeri">
+    <div class="reveal">
+      <h2>Galeri Desa</h2>
+      <div class="gallery">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEib9wwZWCOdWxf5kLOXpW4BC_jsH03MhmsGge6Dc6Vg0KDat1o2nYjcW-YCZLzbQhst98Pl3jFEAUA-jFBrW_KndfkregiRvzcBkfAA0iiMLpVZ31zihbJdEXRMnR9mEC2vZdKs66WSPr8XE-JlsQS63pet90Dcf7kNYEOoBvf0SqftXe6z1Nv59JlRfDo/s1600/1000132604.jpg" alt="Galeri 1">
+        <img src="https://gedangan.sidoarjokab.go.id/images/post/IMAGE-NEWS-1667266100.jpg" alt="Galeri 2">
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section id="kontak">
+    <div class="reveal">
+      <h2>Hubungi Kami</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Kantor Desa Sruni</h3>
+          <p>📍 Jl. Nangka No.A-37, Dusun Sruni, Sruni, Kec. Gedangan, Kabupaten Sidoarjo</p>
+          <p>📞 +62 812-1288-3270</p>
+          <p>✉️ info@desasruni.go.id</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <h3>Desa Sruni</h3>
+        <p>Melayani masyarakat dengan informasi yang akurat dan transparan melalui Website Resmi Desa Sruni..</p>
+      </div>
+      <div>
+        <h3>Tautan Cepat</h3>
+        <p><a href="#profil" style="color:white">Profil Desa</a></p>
+        <p><a href="#demografi" style="color:white">Data Statistik</a></p>
+        <p><a href="#fasilitas" style="color:white">Fasilitas Umum</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Desa Sruni • Kec. Gedangan • Kab. Sidoarjo •
+    </div>
+  </footer>
+
+  <script>
+    // 1. Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 100) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // 2. Scroll Reveal Animation
+    const observerOptions = {
+      threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          if (entry.target.id === 'demografi') {
+            startCounters();
+          }
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    observer.observe(document.getElementById('demografi'));
+
+    // 3. Counter Animation Logic
+    let countersStarted = false;
+    function startCounters() {
+      if (countersStarted) return;
+      countersStarted = true;
+      
+      const counters = document.querySelectorAll('.counter');
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const duration = 2000;
+        const increment = target / (duration / 16);
+
+        let current = 0;
+        const update = () => {
+          current += increment;
+          if (current < target) {
+            counter.innerText = Math.floor(current).toLocaleString('id-ID');
+            requestAnimationFrame(update);
+          } else {
+            counter.innerText = target.toLocaleString('id-ID');
+          }
+        };
+        update();
+      });
+    }
+  </script>
+</body>
+</html>
